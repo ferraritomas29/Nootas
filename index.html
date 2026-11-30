@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notas</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--ac:#1f7a5a;--ac2:#e6f2ec;--bd:#e2e0d8;--bad:#b3392f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#f0efe9;--mut:#a3a29a;--ac:#4fc08f;--ac2:#1f3329;--bd:#34332f;--bad:#ef7b70}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--tx:#f0efe9;--mut:#a3a29a;--ac:#4fc08f;--ac2:#1f3329;--bd:#34332f;--bad:#ef7b70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tabs button{flex:1;padding:10px 8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-size:14px;white-space:nowrap}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:0}.mut{color:var(--mut);font-size:13px}.big{font-size:26px;font-weight:700}
+.pill{background:var(--ac2);color:var(--ac);border-radius:8px;padding:6px 10px;font-size:14px;margin-top:10px}
+.neg{color:var(--bad)}.x{background:none;border:0;color:var(--mut);font-size:18px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-6deg)}50%{transform:translateX(-50%) rotate(6deg)}}
+:root{--bg:#f2f4f8;--card:#fff;--tx:#0f172a;--mut:#64748b;--ac:#4f46e5;--ac2:#eef2ff;--bd:#e5e9f2;--bad:#e11d48;--sh:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f1a;--card:#141a2a;--tx:#eef2ff;--mut:#94a3b8;--ac:#818cf8;--ac2:#1e2540;--bd:#232c45;--bad:#fb7185;--sh:none}}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{padding:20px 16px 120px}
+h1{font-size:28px;letter-spacing:-.5px;font-weight:800}
+h2{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.card{border:0;border-radius:22px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff}
+.hero .mut{color:rgba(255,255,255,.82)}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;padding:6px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:24px;box-shadow:0 10px 30px rgba(15,23,42,.2);z-index:20;gap:2px}
+.tabs button{border:0;background:none;padding:6px 2px;font-size:10px;font-weight:600;color:var(--mut);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:46px}
+.tabs button i{font-style:normal;font-size:19px}
+.tabs button.on{background:var(--ac2);color:var(--ac)}
+input,select{border-radius:14px;border:1.5px solid var(--bd);padding:13px}
+input:focus,select:focus{outline:0;border-color:var(--ac)}
+.btn{border-radius:14px;padding:14px;background:var(--ac);box-shadow:0 6px 16px rgba(79,70,229,.3)}
+.b2{background:var(--ac2);color:var(--ac);box-shadow:none}
+.g2 .btn{margin:0}
+.bar{height:10px;border-radius:8px}.bar i{background:linear-gradient(90deg,#4f46e5,#a78bfa);border-radius:8px;transition:width .5s}
+.pill{border-radius:14px;padding:10px 12px}
+.row{padding:12px 0}
+</style></head><body><main>
+<h1>Notas</h1>
+<div class="tabs" id="tabs"></div>
+<div id="v"></div>
+</main>
+<script>
+var CATS=['Inversiones','Apuestas','Salidas','Regalos','Servicios','Ahorro','Ahorro Especial'];var GOAL=3000000;
+var DEF={Inversiones:20,Apuestas:15,Salidas:15,Regalos:10,Servicios:15,Ahorro:15,'Ahorro Especial':10};
+var EVENTS=[['Cumple Ana (mamá)',3,14],['Cumple Edu (papá)',5,29],['Aniversario',7,12],['Cumple Male (novia)',10,4],['Navidad (3 personas)',12,25]];
+var S={pct:DEF,inc:[],sp:[],sv:[],gb:{},pal:[],gm:5000,pv:0},tab='inicio',msg='';
+try{var r=localStorage.getItem('eco1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(S.pct['Ahorro Especial']===undefined)S.pct=DEF;
+function save(){try{localStorage.setItem('eco1',JSON.stringify(S))}catch(e){}}
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(n){return n.toLocaleString('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0})}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function sum(a,f){return a.reduce(function(t,x){return t+f(x)},0)}
+function funded(){return sum(S.inc,function(i){return i.al.Servicios||0})}
+function activeSv(date){return sum(S.sv.filter(function(s){return s.from<=date}),function(s){return s.amt})}
+function alloc(amt,date){
+  var raw={};CATS.forEach(function(c){raw[c]=amt*S.pct[c]/100});
+  var pend=Math.max(0,activeSv(date)-funded());
+  if(raw.Servicios>pend){
+    var ex=raw.Servicios-pend;raw.Servicios=pend;
+    var rest=sum(CATS,function(c){return c=='Servicios'?0:S.pct[c]});
+    CATS.forEach(function(c){if(c!='Servicios')raw[c]+=ex*S.pct[c]/rest});
+  }
+  var o={};CATS.forEach(function(c){o[c]=Math.round(raw[c])});return o;
+}
+function bal(c){return sum(S.inc,function(i){return i.al[c]||0})-sum(S.sp.filter(function(x){return x.c==c}),function(x){return x.a})}
+function go(t){tab=t;msg='';draw()}
+function addInc(){
+  var t=document.getElementById('t').value,a=+document.getElementById('a').value,d=document.getElementById('d').value||today();
+  if(!(a>0)){msg='Poné un monto válido.';draw();return}
+  if(t=='Apuesta perdida'){S.sp.unshift({c:'Apuestas',a:a,n:'Apuesta perdida',d:d});save();msg='Descontado de Apuestas: '+$(a);draw();return}
+  var al=alloc2(a,d);S.inc.unshift({t:t,a:a,d:d,al:al});save();
+  msg='Repartido: '+CATS.map(function(c){return c+' '+$(al[c])}).join(' · ');draw();
+}
+function setT(){var t=document.getElementById('t').value;if(t=='Sábado (papá)')document.getElementById('a').value=30000}
+function delInc(i){S.inc.splice(i,1);save();draw()}
+function addSp(){
+  var c=document.getElementById('sc').value,a=+document.getElementById('sa').value,n=document.getElementById('sn').value;
+  if(!(a>0))return;S.sp.unshift({c:c,a:a,n:n,d:today()});save();draw();
+}
+function delSp(i){S.sp.splice(i,1);save();draw()}
+function savePct(){
+  var p={},t=0;CATS.forEach(function(c){p[c]=+document.getElementById('p'+c).value||0;t+=p[c]});
+  if(t!=100){msg='Los porcentajes suman '+t+'. Tienen que sumar 100.';draw();return}
+  S.pct=p;save();msg='Porcentajes guardados.';draw();
+}
+function addSv(){
+  var n=document.getElementById('sn2').value,a=+document.getElementById('sa2').value,f=document.getElementById('sf').value||today();
+  if(!n||!(a>0))return;S.sv.push({n:n,amt:a,from:f});save();draw();
+}
+function delSv(i){S.sv.splice(i,1);save();draw()}
+function setGb(k,v){S.gb[k]=+v||0;save();draw()}
+function nextDate(m,d){var n=new Date(),y=n.getFullYear(),t=new Date(y,m-1,d);var t0=new Date(y,n.getMonth(),n.getDate());if(t<t0)t=new Date(y+1,m-1,d);return t}
+function viewCargar(){
+  return '<div class="card"><h2>¿Qué ganaste?</h2>'+
+  '<label>Tipo</label><select id="t"><option>Heladería</option><option>Apuesta ganada</option><option>Otro</option></select>'+
+  '<label>Monto</label><input id="a" type="number" inputmode="numeric" placeholder="0">'+
+  '<label>Fecha</label><input id="d" type="date" value="'+today()+'">'+
+  '<button class="btn" onclick="addInc()">Repartir</button>'+(msg?'<div class="pill">'+h(msg)+'</div>':'')+
+  '<p class="mut">La plata de los palitos no se carga acá: la reinvertís y la sacás al final de la temporada.</p></div>'+
+  '<div class="card"><h2>¿Qué gastaste?</h2><label>De dónde se descuenta</label><select id="xc">'+CATS.map(function(c){return '<option value="'+c+'">'+(c=='Apuestas'?'Apuesta perdida (Apuestas)':c)+'</option>'}).join('')+'</select><label>Monto</label><input id="xa" type="number" inputmode="numeric" placeholder="0"><label>Detalle (opcional)</label><input id="xn"><button class="btn" onclick="addGasto()">Descontar</button>'+(function(){var t=mg2;mg2='';return t?'<div class="pill">'+h(t)+'</div>':''})()+'</div>'+'<div class="card"><h2>Últimos ingresos</h2>'+(S.inc.length?S.inc.slice(0,8).map(function(i,k){return '<div class="row"><div>'+h(i.t)+'<div class="mut">'+h(i.d)+'</div></div><div>'+$(i.a)+' <button class="x" onclick="delInc('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Todavía no cargaste nada.</p>')+'</div>';
+}
+function viewResumen(){
+  var tot=sum(CATS,bal);
+  var out='<div class="card"><div class="mut">Total repartido</div><div class="big">'+$(tot)+'</div>'+
+  CATS.map(function(c){var b=bal(c);return '<div class="row"><span>'+c+' <span class="mut">'+S.pct[c]+'%</span></span><b class="'+(b<0?'neg':'')+'">'+$(b)+'</b></div>'}).join('')+'</div>';
+  out+='<div class="card"><h2>Registrar un gasto</h2><div class="g2"><div><label>Categoría</label><select id="sc">'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></div><div><label>Monto</label><input id="sa" type="number" inputmode="numeric"></div></div><label>Detalle</label><input id="sn" placeholder="Opcional"><button class="btn" onclick="addSp()">Guardar gasto</button>';
+  out+=S.sp.slice(0,6).map(function(x,k){return '<div class="row"><div>'+h(x.c)+' <span class="mut">'+h(x.n)+'</span></div><div>'+$(x.a)+' <button class="x" onclick="delSp('+k+')">×</button></div></div>'}).join('')+'</div>';
+  out+='<div class="card"><h2>Porcentajes</h2><div class="g2">'+CATS.map(function(c){return '<div><label>'+c+' %</label><input id="p'+c+'" type="number" value="'+S.pct[c]+'"></div>'}).join('')+'</div><button class="btn" onclick="savePct()">Guardar porcentajes</button>'+(msg?'<div class="pill">'+h(msg)+'</div>':'')+'</div>';
+  return out;
+}
+function viewServ(){
+  var t=activeSv(today()),f=funded(),pc=t?Math.min(100,Math.round(f/t*100)):0;
+  return '<div class="card"><h2>Servicios juntados</h2><div>'+$(Math.min(f,Math.max(t,f)))+' de '+$(t)+' activos hoy</div><div class="bar"><i style="width:'+pc+'%"></i></div><p class="mut">Cuando se cubre el monto, deja de sumar a Servicios y reparte el resto en las otras categorías.</p></div>'+
+  '<div class="card"><h2>Ajustar plata de Servicios</h2><label>Monto</label><input id="sj" type="number" inputmode="numeric" placeholder="0"><div class="g2" style="margin-top:12px"><button class="btn" onclick="adjSv(1)">Agregar</button><button class="btn b2" onclick="adjSv(-1)">Restar</button></div></div>'+'<div class="card"><h2>Agregar servicio</h2><label>Nombre (ej. Luz diciembre)</label><input id="sn2"><label>Monto</label><input id="sa2" type="number" inputmode="numeric"><label>Empezar a juntar desde</label><input id="sf" type="date" value="'+today()+'"><button class="btn" onclick="addSv()">Agregar</button><p class="mut">Para los de enero, poné desde el 20/12 si querés que arranque ese día.</p></div>'+
+  '<div class="card"><h2>Lista</h2>'+(S.sv.length?S.sv.map(function(s,k){return '<div class="row" style="opacity:'+(s.paid?.5:1)+'"><div style="display:flex;gap:10px;align-items:center"><button class="x" style="font-size:22px" onclick="payS('+k+')">'+(s.paid?'✅':'⬜')+'</button><div><span style="text-decoration:'+(s.paid?'line-through':'none')+'">'+h(s.n)+'</span><div class="mut">desde '+h(s.from)+'</div></div></div><div>'+$(s.amt)+' <button class="x" onclick="delSv('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Sin servicios cargados.</p>')+'</div>';
+}
+function viewReg(){
+  var ev=EVENTS.map(function(e){var d=nextDate(e[1],e[2]),n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return{n:e[0],d:d,days:Math.round((d-t0)/864e5),l:e[2]+'/'+e[1]}}).sort(function(a,b){return a.days-b.days});
+  var b=bal('Regalos'),need=sum(ev,function(e){return S.gb[e.n]||0});
+  return '<div class="card"><div class="mut">Disponible en Regalos</div><div class="big">'+$(b)+'</div><div class="mut">Presupuesto de todas las fechas: '+$(need)+'</div></div>'+
+  '<div class="card"><h2>Próximas fechas</h2>'+ev.map(function(e){return '<div class="row"><div>'+h(e.n)+'<div class="mut">'+e.l+' · '+(e.days==0?'es hoy':'faltan '+e.days+' días')+'</div></div><input style="width:110px" type="number" inputmode="numeric" placeholder="Presupuesto" value="'+(S.gb[e.n]||'')+'" onchange="setGb(\''+e.n.replace(/'/g,'')+'\',this.value)"></div>'}).join('')+'</div>';
+}
+function viewInicio(){
+  var tot=sum(CATS,bal),n=new Date(),m=today().slice(0,7);
+  var mes=sum(S.inc.filter(function(i){return i.d.slice(0,7)==m}),function(i){return i.a});
+  var sp=bal('Ahorro Especial'),pc=Math.max(0,Math.min(100,Math.round(sp/GOAL*100)));
+  var t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var ev=EVENTS.map(function(e){return{n:e[0],days:Math.round((nextDate(e[1],e[2])-t0)/864e5)}}).sort(function(a,b){return a.days-b.days})[0];
+  var t2=activeSv(today()),f=funded(),spc=t2?Math.min(100,Math.round(f/t2*100)):100;
+  var pos=sum(CATS,function(c){return Math.max(0,bal(c))});
+  return '<div class="card hero"><div class="mut">Plata total</div><div class="big">'+$(tot+(S.pt||0))+'</div><div class="mut">Categorías '+$(tot)+' · Palitos '+$(S.pt||0)+'</div><div class="mut">Ingresó este mes: '+$(mes)+'</div></div>'+
+  '<div class="card"><h2>Prioridad ahora</h2><select onchange="setPr(this.value)" style="margin-bottom:6px">'+[['auto','Automático (por fechas)'],['none','Ninguna (distribución normal)']].concat(CATS.map(function(c){return [c,c]})).map(function(o){return '<option value="'+o[0]+'"'+((S.pr||'auto')==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+prioTxt()+'</div>'+'<div class="card"><h2>Ahorro Especial: Palitera</h2><div>'+$(sp)+' de '+$(GOAL)+' ('+pc+'%)</div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="mut">Faltan '+$(Math.max(0,GOAL-sp))+'</div></div>'+
+  '<div class="card"><h2>Por categoría</h2>'+CATS.map(function(c){var b=bal(c),w=pos?Math.round(Math.max(0,b)/pos*100):0;return '<div style="margin-bottom:10px"><div class="row" style="border:0;padding:0"><span>'+c+'</span><b class="'+(b<0?'neg':'')+'">'+$(b)+'</b></div><div class="bar"><i style="width:'+w+'%"></i></div></div>'}).join('')+'</div>'+
+  '<div class="card"><div class="row"><span>Servicios juntados</span><b>'+spc+'%</b></div><div class="row"><span>Próxima fecha: '+h(ev.n)+'</span><b>'+(ev.days==0?'hoy':ev.days+' días')+'</b></div></div>';
+}
+function palCash(){return sum(S.pal,function(x){return x.t=='Compra'?-x.a:x.a})}
+function palStock(){return sum(S.pal,function(x){return x.t=='Compra'?x.a:(x.t=='Venta'?-(x.c||0):0)})}
+function addPal(){var t=document.getElementById('pt').value,a=+document.getElementById('pa').value,c=+document.getElementById('pc').value||0;if(!(a>0))return;S.pal.unshift({t:t,a:a,c:c,d:today()});save();draw()}
+function delPal(i){S.pal.splice(i,1);save();draw()}
+function setPv(v){S.pv=v;save();draw()}
+function viewPal(){
+  var cu=palCash(),st=Math.max(0,palStock()),tt=cu+st,pv=S.pv==1?1:0,N={Venta:'Venta',Compra:'Compra de mercadería',Aporte:'Puse plata'};
+  return '<div class="card"><div class="g2"><button class="btn" style="margin:0;opacity:'+(pv==0?1:.45)+'" onclick="setPv(0)">En cuenta</button><button class="btn" style="margin:0;opacity:'+(pv==1?1:.45)+'" onclick="setPv(1)">En total</button></div><div class="big" style="margin-top:12px">'+$(pv?tt:cu)+'</div><div class="mut">'+(pv?'Plata en cuenta más mercadería':'Plata disponible ahora')+'</div></div>'+
+  '<div class="card"><div class="row"><span>En cuenta</span><b class="'+(cu<0?'neg':'')+'">'+$(cu)+'</b></div><div class="row"><span>En mercadería</span><b>'+$(st)+'</b></div><div class="row"><span>En total</span><b>'+$(tt)+'</b></div><p class="mut">Los palitos no se suman a Inicio ni se reparten en categorías.</p></div>'+
+  '<div class="card"><h2>Cargar movimiento</h2><label>Tipo</label><select id="pt"><option value="Venta">Venta (cobré)</option><option value="Compra">Compré mercadería</option><option value="Aporte">Puse plata</option></select><label>Monto</label><input id="pa" type="number" inputmode="numeric" placeholder="0"><label>Costo de lo que vendí (opcional, solo ventas)</label><input id="pc" type="number" inputmode="numeric" placeholder="0"><button class="btn" onclick="addPal()">Guardar</button></div>'+
+  '<div class="card"><h2>Movimientos</h2>'+(S.pal.length?S.pal.slice(0,10).map(function(x,k){return '<div class="row"><div>'+N[x.t]+'<div class="mut">'+h(x.d)+'</div></div><div>'+$(x.a)+' <button class="x" onclick="delPal('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Sin movimientos.</p>')+'</div>';
+}
+var busy=false;
+function viewJuego(){
+  return '<div class="card"><div class="mut">Plata de juego (no es tu plata real)</div><div class="big" id="gbal">'+$(S.gm)+'</div><div class="mut" id="gst">Elegí hacia dónde tirarte</div></div>'+
+  '<div class="card"><div style="position:relative;height:150px;border:3px solid var(--tx);border-bottom:0;border-radius:8px 8px 0 0;overflow:hidden;background:var(--ac2)"><div id="kp" style="position:absolute;bottom:8px;left:50%;font-size:40px;transform:translateX(-50%);transition:left .35s">🧤</div><div id="ball" style="position:absolute;bottom:2px;left:50%;font-size:26px;transform:translateX(-50%);transition:left .35s,bottom .35s">⚽</div></div>'+
+  '<label>Apuesta</label><select id="gb"><option>100</option><option>500</option><option>1000</option></select>'+
+  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"><button class="btn" style="margin:0" onclick="play(0)">Izquierda</button><button class="btn" style="margin:0" onclick="play(1)">Centro</button><button class="btn" style="margin:0" onclick="play(2)">Derecha</button></div>'+
+  '<p class="mut">Si atajás ganás el doble de tu apuesta; si es gol, la perdés.</p><button class="btn" style="background:var(--bd);color:var(--tx)" onclick="resetG()">Reiniciar plata de juego</button></div>';
+}
+function play(z){
+  if(busy)return;
+  try{
+    var b=+document.getElementById('gb').value;
+    if(S.gm<b){document.getElementById('gst').textContent='No te alcanza la plata de juego. Reiniciala abajo.';return}
+    busy=true;
+    var s=Math.floor(Math.random()*3),L=['18%','50%','82%'],bl=document.getElementById('ball'),kp=document.getElementById('kp');
+    kp.style.left=L[z];bl.style.left=L[s];bl.style.bottom='70px';
+    var ok=z==s;S.gm+=ok?2*b:-b;save();
+    setTimeout(function(){try{document.getElementById('gst').textContent=ok?'¡Atajó! +'+$(2*b):'Gol… -'+$(b);document.getElementById('gbal').textContent=$(S.gm)}catch(e){}},400);
+    setTimeout(function(){try{bl.style.bottom='2px';bl.style.left='50%';kp.style.left='50%'}catch(e){}busy=false},1400);
+  }catch(e){busy=false}
+}
+function resetG(){S.gm=5000;save();draw()}
+function addP(k,sg){var a=Math.abs(+document.getElementById('pi'+k).value)*(sg||1);if(!a)return;if(k==0)S.pc=(S.pc||0)+a;else S.pt=(S.pt||0)+a;save();draw()}
+function viewPal2(){
+  var c=S.pc||0,t=S.pt||0;
+  function blk(k,tt,v){return '<div class="card"><div class="mut">'+tt+'</div><div class="big">'+$(v)+'</div><label>Monto</label><input id="pi'+k+'" type="number" inputmode="numeric" placeholder="0"><div class="g2" style="margin-top:12px"><button class="btn" onclick="addP('+k+',1)">Agregar</button><button class="btn b2" onclick="addP('+k+',-1)">Restar</button></div></div>'}
+  return blk(0,'En cuenta',c)+blk(1,'En total',t)+'<p class="mut">En mercadería: '+$(t-c)+'. El total de palitos se suma a la plata total de Inicio.</p>';
+}
+var gk=0,gs=0;
+function ctx(){return 'Total en categorías: '+$(sum(CATS,bal))+'. Detalle: '+CATS.map(function(c){return c+' '+$(bal(c))}).join(', ')+'. Palitos en cuenta '+$(S.pc||0)+' y en total '+$(S.pt||0)+'. Servicios cargados: '+(S.sv.length?S.sv.map(function(s){return s.n+' '+$(s.amt)+' desde '+s.from}).join('; '):'ninguno')+'. Meta Palitera: '+$(GOAL)+'.'}
+function viewJuego2(){
+  return '<div class="card"><div class="mut" id="gst">Goles 0 · Atajadas 0</div>'+
+  '<div style="position:relative;height:160px;margin-top:8px;border:3px solid var(--tx);border-bottom:0;border-radius:8px 8px 0 0;overflow:hidden;background:var(--ac2)"><div id="kp" style="position:absolute;bottom:8px;left:50%;font-size:46px;transform:translateX(-50%);animation:sway 1.2s ease-in-out infinite;transition:left .35s,transform .35s">🧤</div><div id="ball" style="position:absolute;bottom:2px;left:50%;font-size:26px;transform:translateX(-50%);transition:left .35s,bottom .35s">⚽</div></div>'+
+  '<label>Tu pregunta o duda para el arquero</label><input id="gq" placeholder="Ej: ¿cuánto me falta para la Palitera?">'+
+  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"><button class="btn" style="margin:0" onclick="kick(0)">Patear izq.</button><button class="btn" style="margin:0" onclick="kick(1)">Centro</button><button class="btn" style="margin:0" onclick="kick(2)">Patear der.</button></div>'+
+  '<div class="pill" id="gans" style="display:none"></div></div>';
+}
+function kick(z){
+  if(busy)return;
+  var q=document.getElementById('gq').value.trim(),st=document.getElementById('gst'),an=document.getElementById('gans');
+  if(!q){st.textContent='Escribí primero tu pregunta para el arquero.';return}
+  busy=true;an.style.display='none';
+  var s=Math.floor(Math.random()*3),L=['18%','50%','82%'],R=[-70,0,70],bl=document.getElementById('ball'),kp=document.getElementById('kp'),ok=s==z;
+  kp.style.animation='none';kp.style.left=L[s];kp.style.transform='translateX(-50%) rotate('+R[s]+'deg) scale(1.2)';
+  bl.style.left=L[z];bl.style.bottom='80px';
+  if(ok)gs++;else gk++;
+  st.textContent=(ok?'¡Atajó! ':'¡GOOOL! ')+'Goles '+gk+' · Atajadas '+gs;
+  setTimeout(function(){bl.style.bottom='2px';bl.style.left='50%';kp.style.left='50%';kp.style.transform='translateX(-50%)';setTimeout(function(){kp.style.animation='sway 1.2s ease-in-out infinite'},400)},1300);
+  ask(q,an);
+}
+async function ask(q,an){
+  an.style.display='block';an.textContent='El arquero está pensando…';
+  try{
+    var sm=window.claude&&await claude.use('sample');
+    if(!sm){an.textContent='El arquero no puede responder por ahora.';busy=false;return}
+    var r=await sm('Sos el arquero de la app Mi economía de Tomas, un pibe argentino de 23 años. Respondé en español rioplatense, con humor leve de fútbol, en 5 oraciones como máximo, y sin inventar datos que no estén en el contexto. Si la pregunta no es de plata, igual ayudá. Contexto de la app: '+ctx()+' Pregunta: '+q);
+    an.textContent=r.text;
+  }catch(e){an.textContent='El arquero no pudo responder esta vez.'}
+  busy=false;
+}
+function payS(k){var s=S.sv[k];if(!s)return;if(!s.id)s.id=Date.now()+k;
+  if(s.paid){s.paid=false;S.sp=S.sp.filter(function(x){return x.sid!=s.id})}
+  else{s.paid=true;S.sp.unshift({c:'Servicios',a:s.amt,n:s.n,d:today(),sid:s.id})}
+  save();draw()}
+var mg2='';
+function addGasto(){
+  var c=document.getElementById('xc').value,a=+document.getElementById('xa').value,n=document.getElementById('xn').value;
+  if(!(a>0)){mg2='Poné un monto válido.';msg='';draw();return}
+  S.sp.unshift({c:c,a:a,n:n||(c=='Apuestas'?'Apuesta perdida':''),d:today()});save();
+  msg='';mg2='Descontado de '+c+': '+$(a);draw();
+}
+function evDays(date){var p=date.split('-'),t0=new Date(+p[0],+p[1]-1,+p[2]);return EVENTS.map(function(e){var d=new Date(t0.getFullYear(),e[1]-1,e[2]);if(d<t0)d=new Date(t0.getFullYear()+1,e[1]-1,e[2]);return{n:e[0],days:Math.round((d-t0)/864e5)}})}
+function prio(date){
+  var day=+date.slice(8,10),pend=Math.max(0,activeSv(date)-funded());
+  var sv=(day>=27||day<=10)&&pend>0;
+  var near=evDays(date).filter(function(e){return e.days<=20}),tg=sum(near,function(e){return S.gb[e.n]||0});
+  var rg=near.length>0&&(tg==0||bal('Regalos')<tg);
+  return{sv:sv,rg:rg,tg:tg,near:near};
+}
+function alloc2(amt,date){
+  var p=prio(date),fix={},w={},raw={},ex=0;
+  if(p.sv&&p.rg){fix.Servicios=Math.max(S.pct.Servicios,50);fix.Regalos=Math.max(S.pct.Regalos,30)}
+  else if(p.sv)fix.Servicios=Math.max(S.pct.Servicios,60);
+  else if(p.rg)fix.Regalos=Math.max(S.pct.Regalos,40);
+  if(S.pr&&S.pr!='auto'){fix={};if(S.pr!='none')fix[S.pr]=Math.max(S.pct[S.pr],60)}
+  var fs=sum(Object.keys(fix),function(k){return fix[k]}),rest=sum(CATS,function(c){return fix[c]===undefined?S.pct[c]:0});
+  CATS.forEach(function(c){w[c]=fix[c]!==undefined?fix[c]:(rest?S.pct[c]*(100-fs)/rest:0);raw[c]=amt*w[c]/100});
+  var cap=Math.max(0,activeSv(date)-funded());
+  if(raw.Servicios>cap){ex+=raw.Servicios-cap;raw.Servicios=cap}
+  if(p.rg&&p.tg>0){var cr=Math.max(0,p.tg-bal('Regalos'));if(raw.Regalos>cr){ex+=raw.Regalos-cr;raw.Regalos=cr}}
+  var oth=sum(CATS,function(c){return (c=='Servicios'||c=='Regalos')?0:S.pct[c]});
+  if(oth>0)CATS.forEach(function(c){if(c!='Servicios'&&c!='Regalos')raw[c]+=ex*S.pct[c]/oth});
+  var o={};CATS.forEach(function(c){o[c]=Math.round(raw[c])});return o;
+}
+function prioTxt(){
+  var p=prio(today()),o=[];
+  if(p.sv)o.push('<div class="row"><span>🧾 Servicios</span><b>Hasta el 10</b></div>');
+  if(p.rg){var n=p.near.slice().sort(function(a,b){return a.days-b.days})[0];o.push('<div class="row"><span>🎁 '+h(n.n)+'</span><b>'+(n.days==0?'hoy':'en '+n.days+' días')+'</b></div>')}
+  if(S.pr&&S.pr!='auto')return '<div class="mut">'+(S.pr=='none'?'Distribución normal, elegida por vos.':'Elegiste priorizar '+h(S.pr)+'.')+'</div>';
+  return o.length?o.join(''):'<div class="mut">Distribución normal.</div>';
+}
+function adjSv(sg){var a=Math.abs(+document.getElementById('sj').value);if(!a)return;
+  if(sg>0)S.inc.unshift({t:'Ajuste Servicios',a:a,d:today(),al:{Servicios:a}});
+  else S.sp.unshift({c:'Servicios',a:a,n:'Ajuste',d:today()});
+  save();draw()}
+function setPr(v){S.pr=v;save();draw()}
+function viewBk(){
+  return '<div class="card"><h2>Copia de seguridad</h2><div class="g2"><button class="btn" onclick="bkOut()">Copiar mis datos</button><button class="btn b2" onclick="bkIn()">Restaurar (reemplaza lo actual)</button></div><label>Pegá acá tus datos para restaurar</label><textarea id="bk" rows="3" style="width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit"></textarea><div class="mut" id="bkm" style="margin-top:6px"></div></div>';
+}
+function bkOut(){
+  var j=JSON.stringify(S),m=document.getElementById('bkm'),t=document.getElementById('bk');t.value=j;
+  try{navigator.clipboard.writeText(j).then(function(){m.textContent='Copiado. Pegalo en Notas o mandatelo por WhatsApp.'},function(){m.textContent='Copialo del cuadro de arriba.';t.select()})}catch(e){m.textContent='Copialo del cuadro de arriba.';t.select()}
+}
+function bkIn(){
+  var t=document.getElementById('bk').value.trim(),m=document.getElementById('bkm');
+  try{var o=JSON.parse(t);if(!o||!o.pct||!o.inc)throw 0;S=o;save();msg='';draw()}catch(e){m.textContent='Esos datos no son válidos.'}
+}
+function draw(){
+  var T=[['inicio','<i>🏠</i>Inicio'],['cargar','<i>➕</i>Cargar'],['resumen','<i>📊</i>Resumen'],['serv','<i>🧾</i>Servicios'],['palitos','<i>🍦</i>Palitos'],['reg','<i>🎁</i>Regalos'],['juego','<i>⚽</i>Penales']];
+  document.getElementById('tabs').innerHTML=T.map(function(t){return '<button class="'+(tab==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+  document.getElementById('v').innerHTML={inicio:function(){return viewInicio()+viewBk()},cargar:viewCargar,resumen:viewResumen,serv:viewServ,reg:viewReg,palitos:viewPal2,juego:viewJuego2}[tab]();
+}
+draw();
+</script></body></html>
