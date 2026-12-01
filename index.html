@@ -47,6 +47,10 @@ input:focus,select:focus{outline:0;border-color:var(--ac)}
 .bar{height:10px;border-radius:8px}.bar i{background:linear-gradient(90deg,#4f46e5,#a78bfa);border-radius:8px;transition:width .5s}
 .pill{border-radius:14px;padding:10px 12px}
 .row{padding:12px 0}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{animation:up .35s ease both;overflow:hidden}
+.btn,.tabs button{transition:transform .12s,background .2s}
+.btn:active,.tabs button:active{transform:scale(.96)}
 </style></head><body><main>
 <h1>Notas</h1>
 <div class="tabs" id="tabs"></div>
@@ -111,7 +115,7 @@ function viewCargar(){
   '<label>Fecha</label><input id="d" type="date" value="'+today()+'">'+
   '<button class="btn" onclick="addInc()">Repartir</button>'+(msg?'<div class="pill">'+h(msg)+'</div>':'')+
   '<p class="mut">La plata de los palitos no se carga acá: la reinvertís y la sacás al final de la temporada.</p></div>'+
-  '<div class="card"><h2>¿Qué gastaste?</h2><label>De dónde se descuenta</label><select id="xc">'+CATS.map(function(c){return '<option value="'+c+'">'+(c=='Apuestas'?'Apuesta perdida (Apuestas)':c)+'</option>'}).join('')+'</select><label>Monto</label><input id="xa" type="number" inputmode="numeric" placeholder="0"><label>Detalle (opcional)</label><input id="xn"><button class="btn" onclick="addGasto()">Descontar</button>'+(function(){var t=mg2;mg2='';return t?'<div class="pill">'+h(t)+'</div>':''})()+'</div>'+'<div class="card"><h2>Últimos ingresos</h2>'+(S.inc.length?S.inc.slice(0,8).map(function(i,k){return '<div class="row"><div>'+h(i.t)+'<div class="mut">'+h(i.d)+'</div></div><div>'+$(i.a)+' <button class="x" onclick="delInc('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Todavía no cargaste nada.</p>')+'</div>';
+  '<div class="card"><h2>¿Qué gastaste?</h2><label>De dónde se descuenta</label><select id="xc">'+CATS.map(function(c){return '<option value="'+c+'">'+(c=='Apuestas'?'Apuesta (Apuestas)':c)+'</option>'}).join('')+'</select><label>Monto</label><input id="xa" type="number" inputmode="numeric" placeholder="0"><label>Detalle (opcional)</label><input id="xn"><button class="btn" onclick="addGasto()">Descontar</button>'+(function(){var t=mg2;mg2='';return t?'<div class="pill">'+h(t)+'</div>':''})()+'</div>'+'<div class="card"><h2>Últimos ingresos</h2>'+(S.inc.length?S.inc.slice(0,8).map(function(i,k){return '<div class="row"><div>'+h(i.t)+'<div class="mut">'+h(i.d)+'</div></div><div>'+$(i.a)+' <button class="x" onclick="delInc('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Todavía no cargaste nada.</p>')+'</div>';
 }
 function viewResumen(){
   var tot=sum(CATS,bal);
@@ -125,8 +129,8 @@ function viewResumen(){
 function viewServ(){
   var t=activeSv(today()),f=funded(),pc=t?Math.min(100,Math.round(f/t*100)):0;
   return '<div class="card"><h2>Servicios juntados</h2><div>'+$(Math.min(f,Math.max(t,f)))+' de '+$(t)+' activos hoy</div><div class="bar"><i style="width:'+pc+'%"></i></div><p class="mut">Cuando se cubre el monto, deja de sumar a Servicios y reparte el resto en las otras categorías.</p></div>'+
-  '<div class="card"><h2>Ajustar plata de Servicios</h2><label>Monto</label><input id="sj" type="number" inputmode="numeric" placeholder="0"><div class="g2" style="margin-top:12px"><button class="btn" onclick="adjSv(1)">Agregar</button><button class="btn b2" onclick="adjSv(-1)">Restar</button></div></div>'+'<div class="card"><h2>Agregar servicio</h2><label>Nombre (ej. Luz diciembre)</label><input id="sn2"><label>Monto</label><input id="sa2" type="number" inputmode="numeric"><label>Empezar a juntar desde</label><input id="sf" type="date" value="'+today()+'"><button class="btn" onclick="addSv()">Agregar</button><p class="mut">Para los de enero, poné desde el 20/12 si querés que arranque ese día.</p></div>'+
-  '<div class="card"><h2>Lista</h2>'+(S.sv.length?S.sv.map(function(s,k){return '<div class="row" style="opacity:'+(s.paid?.5:1)+'"><div style="display:flex;gap:10px;align-items:center"><button class="x" style="font-size:22px" onclick="payS('+k+')">'+(s.paid?'✅':'⬜')+'</button><div><span style="text-decoration:'+(s.paid?'line-through':'none')+'">'+h(s.n)+'</span><div class="mut">desde '+h(s.from)+'</div></div></div><div>'+$(s.amt)+' <button class="x" onclick="delSv('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Sin servicios cargados.</p>')+'</div>';
+  '<div class="card"><h2>Ajustar plata de Servicios</h2><label>Monto</label><input id="sj" type="number" inputmode="numeric" placeholder="0"><div class="g2" style="margin-top:12px"><button class="btn" onclick="adjSv(1)">Agregar</button><button class="btn b2" onclick="adjSv(-1)">Restar</button></div></div>'+'<div class="card"><h2>Agregar servicio</h2><label>Nombre (ej. Luz diciembre)</label><input id="sn2"><label>Monto</label><input id="sa2" type="number" inputmode="numeric"><label>Empezar a juntar desde</label><input id="sf" type="date" value="'+today()+'"><button class="btn" onclick="addSv()">Agregar</button><p class="mut">Si la fecha es del 27 en adelante, cuenta para el mes siguiente.</p></div>'+
+  '<div class="card"><h2>Lista</h2><div class="mut" style="margin-bottom:6px">Deslizá a la derecha para marcar pagado de '+mesN(svMonth())+'</div>'+(S.sv.length?S.sv.map(function(s,k){return '<div class="row" ontouchstart="swS(event)" ontouchmove="swM(event)" ontouchend="swE(event,'+k+')" style="touch-action:pan-y;opacity:'+(s.paid?.5:1)+';padding:'+(s.paid?'4px 0':'12px 0')+'"><div style="display:flex;gap:10px;align-items:center"><button class="x" style="font-size:22px" onclick="payS('+k+')">'+(s.paid?'✅':'⬜')+'</button><div><span style="text-decoration:'+(s.paid?'line-through':'none')+'">'+h(s.n)+'</span><div class="mut">desde '+h(s.from)+'</div></div></div><div>'+$(s.amt)+' <button class="x" onclick="delSv('+k+')">×</button></div></div>'}).join(''):'<p class="mut">Sin servicios cargados.</p>')+'</div>';
 }
 function viewReg(){
   var ev=EVENTS.map(function(e){var d=nextDate(e[1],e[2]),n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return{n:e[0],d:d,days:Math.round((d-t0)/864e5),l:e[2]+'/'+e[1]}}).sort(function(a,b){return a.days-b.days});
@@ -227,7 +231,7 @@ var mg2='';
 function addGasto(){
   var c=document.getElementById('xc').value,a=+document.getElementById('xa').value,n=document.getElementById('xn').value;
   if(!(a>0)){mg2='Poné un monto válido.';msg='';draw();return}
-  S.sp.unshift({c:c,a:a,n:n||(c=='Apuestas'?'Apuesta perdida':''),d:today()});save();
+  S.sp.unshift({c:c,a:a,n:n||(c=='Apuestas'?'Apuesta':''),d:today()});save();
   msg='';mg2='Descontado de '+c+': '+$(a);draw();
 }
 function evDays(date){var p=date.split('-'),t0=new Date(+p[0],+p[1]-1,+p[2]);return EVENTS.map(function(e){var d=new Date(t0.getFullYear(),e[1]-1,e[2]);if(d<t0)d=new Date(t0.getFullYear()+1,e[1]-1,e[2]);return{n:e[0],days:Math.round((d-t0)/864e5)}})}
@@ -276,10 +280,36 @@ function bkIn(){
   var t=document.getElementById('bk').value.trim(),m=document.getElementById('bkm');
   try{var o=JSON.parse(t);if(!o||!o.pct||!o.inc)throw 0;S=o;save();msg='';draw()}catch(e){m.textContent='Esos datos no son válidos.'}
 }
+var tsx=0;
+function svMonth(dt){var d=dt?new Date(dt+'T00:00:00'):new Date(),y=d.getFullYear(),m=d.getMonth();if(d.getDate()>=27){m++;if(m>11){m=0;y++}}return y+'-'+String(m+1).padStart(2,'0')}
+function mi(k){var p=k.split('-');return +p[0]*12+ +p[1]}
+function mesN(m){return ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+m.split('-')[1]-1]}
+function activeSv(date){return sum(S.sv.filter(function(s){return s.from<=date}),function(s){return s.amt*Math.max(1,mi(svMonth(date))-mi(svMonth(s.from))+1)})}
+function payS(k,sw){
+  var s=S.sv[k];if(!s)return;if(!s.id)s.id=Date.now()+k;
+  var m=svMonth();s.pm=s.pm||{};
+  if(s.pm[m]){if(sw)return;delete s.pm[m];S.sp=S.sp.filter(function(x){return !(x.sid==s.id&&x.sm==m)})}
+  else{s.pm[m]=true;S.sp=S.sp.filter(function(x){return !(x.sid==s.id&&!x.sm)});S.sp.unshift({c:'Servicios',a:s.amt,n:s.n+' ('+mesN(m)+')',d:today(),sid:s.id,sm:m})}
+  save();draw();
+}
+var sx=0,sy=0,sd=0;
+function swS(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;sd=0;e.currentTarget.style.transition='none'}
+function swM(e){
+  var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+  if(!sd&&Math.abs(dy)>Math.abs(dx))return;
+  if(dx<0)dx=0;sd=1;
+  var r=e.currentTarget;r.style.transform='translateX('+Math.min(dx,140)+'px)';r.style.boxShadow='-400px 0 0 0 rgba(22,163,74,'+Math.min(.35,dx/300)+')';
+}
+function swE(e,k){
+  var r=e.currentTarget,dx=e.changedTouches[0].clientX-sx;
+  r.style.transition='transform .25s ease,box-shadow .25s ease,opacity .25s ease';
+  if(sd&&dx>80){r.style.transform='translateX(110%)';r.style.opacity='0';setTimeout(function(){payS(k,1);draw()},220)}
+  else{r.style.transform='';r.style.boxShadow=''}
+}
 function draw(){
   var T=[['inicio','<i>🏠</i>Inicio'],['cargar','<i>➕</i>Cargar'],['resumen','<i>📊</i>Resumen'],['serv','<i>🧾</i>Servicios'],['palitos','<i>🍦</i>Palitos'],['reg','<i>🎁</i>Regalos'],['juego','<i>⚽</i>Penales']];
   document.getElementById('tabs').innerHTML=T.map(function(t){return '<button class="'+(tab==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
-  document.getElementById('v').innerHTML={inicio:function(){return viewInicio()+viewBk()},cargar:viewCargar,resumen:viewResumen,serv:viewServ,reg:viewReg,palitos:viewPal2,juego:viewJuego2}[tab]();
+  document.getElementById('v').innerHTML={inicio:function(){return viewInicio()+viewBk()},cargar:viewCargar,resumen:viewResumen,serv:function(){S.sv.forEach(function(s){s.paid=!!(s.pm&&s.pm[svMonth()])});return viewServ()},reg:viewReg,palitos:viewPal2,juego:viewJuego2}[tab]();
 }
 draw();
 </script></body></html>
